@@ -1,0 +1,352 @@
+@charset "utf-8";
+
+/* =============================================
+   CSS CUSTOM PROPERTIES (variables)
+   ============================================= */
+:root {
+	--color-bg:        #fff8f0;
+	--color-primary:   #ff6b6b;
+	--color-secondary: #ffd93d;
+	--color-accent:    #6bcb77;
+	--color-dark:      #2d2d2d;
+	--color-mid:       #7a5c4f;
+	--color-card-bg:   #ffffff;
+	--color-shadow:    rgba(255, 107, 107, 0.18);
+
+	--font-display: 'Boogaloo', cursive;
+	--font-body:    'Nunito', sans-serif;
+
+	--radius-card: 24px;
+	--transition:  0.25s ease;
+}
+
+/* =============================================
+   RESET / BASE
+   ============================================= */
+html {
+	box-sizing: border-box;
+}
+*, *::before, *::after {
+	box-sizing: inherit;
+}
+
+body {
+	font-family: var(--font-body);
+	font-size: 100%;
+	line-height: 1.5;
+	background-color: var(--color-bg);
+	color: var(--color-dark);
+	min-height: 100vh;
+	margin: 0;
+	overflow-x: hidden;
+}
+
+/* =============================================
+   DECORATIVE BACKGROUND BLOBS
+   ============================================= */
+.bg-blobs {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 0;
+	overflow: hidden;
+}
+
+.blob {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(80px);
+	opacity: 0.35;
+}
+
+.blob-1 {
+	width: 500px; height: 500px;
+	background: var(--color-secondary);
+	top: -150px; left: -150px;
+}
+
+.blob-2 {
+	width: 400px; height: 400px;
+	background: var(--color-primary);
+	bottom: 100px; right: -100px;
+}
+
+.blob-3 {
+	width: 300px; height: 300px;
+	background: var(--color-accent);
+	top: 50%; left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+header {
+	position: relative;
+	z-index: 1;
+	text-align: center;
+	padding: 3.5rem 1rem 1.5rem;
+	animation: fadeDown 0.7s ease both;
+}
+
+header h1 {
+	font-family: var(--font-display);
+	font-size: clamp(3rem, 8vw, 6rem);
+	color: var(--color-primary);
+	letter-spacing: 2px;
+	margin: 0 0 0.2em;
+	text-shadow: 4px 4px 0 var(--color-secondary);
+}
+
+header p.tagline {
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: var(--color-mid);
+	margin: 0;
+	letter-spacing: 0.5px;
+}
+
+/* =============================================
+   SECTION — FLAVOR CARD GRID
+   ============================================= */
+section {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 2rem;
+	padding: 2rem 5%;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+/* =============================================
+   ARTICLE — INDIVIDUAL FLAVOR CARD
+   ============================================= */
+article {
+	background: var(--color-card-bg);
+	border-radius: var(--radius-card);
+	box-shadow: 0 8px 32px var(--color-shadow);
+	padding: 2rem 1.6rem 1.8rem;
+	width: 260px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	transition: transform var(--transition), box-shadow var(--transition);
+	animation: fadeUp 0.6s ease both;
+	border-top: 6px solid var(--color-primary);
+	position: relative;
+	overflow: hidden;
+}
+
+article:nth-child(2) { border-top-color: var(--color-accent);    animation-delay: 0.1s; }
+article:nth-child(3) { border-top-color: var(--color-secondary); animation-delay: 0.2s; }
+article:nth-child(4) { border-top-color: #b39ddb;                animation-delay: 0.3s; }
+
+article::before {
+	content: '';
+	position: absolute;
+	top: -40px; right: -40px;
+	width: 110px; height: 110px;
+	border-radius: 50%;
+	background: var(--color-bg);
+	opacity: 0.6;
+}
+
+article:hover {
+	transform: translateY(-8px) rotate(-1deg);
+	box-shadow: 0 18px 48px var(--color-shadow);
+}
+
+/* =============================================
+   CARD — IMAGE
+   ============================================= */
+.img-wrapper {
+	background: var(--color-bg);
+	border-radius: 50%;
+	width: 110px; height: 110px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 1rem;
+	flex-shrink: 0;
+}
+
+article img {
+	display: block;
+	height: 90px;
+	width: auto;
+	object-fit: contain;
+	filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
+	transition: transform var(--transition);
+}
+
+article:hover img {
+	transform: scale(1.1) rotate(3deg);
+}
+
+/* =============================================
+   CARD — TYPOGRAPHY
+   ============================================= */
+article h2 {
+	font-family: var(--font-display);
+	font-size: 1.55rem;
+	color: var(--color-dark);
+	margin: 0 0 0.6rem;
+	line-height: 1.2;
+}
+
+/* =============================================
+   CARD — TYPE BADGE
+   ============================================= */
+.type-badge {
+	display: inline-block;
+	font-size: 0.72rem;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 1.5px;
+	padding: 0.25em 0.85em;
+	border-radius: 999px;
+	background: var(--color-secondary);
+	color: var(--color-dark);
+	margin-bottom: 0.8rem;
+}
+
+/* =============================================
+   CARD — CALORIE BAR
+   ============================================= */
+.calorie-row {
+	width: 100%;
+	margin-bottom: 1rem;
+}
+
+.calorie-label {
+	font-size: 0.78rem;
+	font-weight: 700;
+	color: var(--color-mid);
+	text-align: left;
+	margin-bottom: 0.3rem;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.calorie-label span.kcal {
+	font-size: 0.85rem;
+	font-weight: 800;
+	color: var(--color-dark);
+}
+
+.calorie-label span.warning {
+	font-size: 0.7rem;
+	color: var(--color-primary);
+	font-weight: 800;
+}
+
+.calorie-bar-track {
+	background: #f0e8e0;
+	border-radius: 999px;
+	height: 8px;
+	overflow: hidden;
+}
+
+.calorie-bar-fill {
+	height: 100%;
+	border-radius: 999px;
+	background: linear-gradient(90deg, var(--color-accent), var(--color-secondary));
+	transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+	width: 0; /* animated in via JS */
+}
+
+.calorie-bar-fill.high {
+	background: linear-gradient(90deg, var(--color-secondary), var(--color-primary));
+}
+
+/* =============================================
+   CARD — INGREDIENTS LIST
+   ============================================= */
+.ingredients-label {
+	font-size: 0.75rem;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: var(--color-mid);
+	margin: 0 0 0.4rem;
+	text-align: left;
+	width: 100%;
+}
+
+article ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	width: 100%;
+	text-align: left;
+}
+
+article ul li {
+	font-size: 0.88rem;
+	font-weight: 600;
+	color: var(--color-dark);
+	padding: 0.3rem 0;
+	border-bottom: 1px dashed #f0e0d6;
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+article ul li::before {
+	content: '✦';
+	font-size: 0.55rem;
+	color: var(--color-primary);
+	flex-shrink: 0;
+}
+
+article ul li:last-child {
+	border-bottom: none;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+	position: relative;
+	z-index: 1;
+	text-align: center;
+	padding: 2rem 1rem 3rem;
+	font-size: 0.9rem;
+	font-weight: 700;
+	color: var(--color-mid);
+	letter-spacing: 0.3px;
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+@keyframes fadeDown {
+	from { opacity: 0; transform: translateY(-30px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+	from { opacity: 0; transform: translateY(40px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 600px) {
+	section {
+		flex-direction: column;
+		align-items: center;
+		padding: 1rem;
+	}
+
+	article {
+		width: 90%;
+		max-width: 340px;
+	}
+}
